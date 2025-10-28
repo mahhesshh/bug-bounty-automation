@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  bug-bounty-bot:
+    build: .
+    container_name: bug-bounty-automation
+    restart: unless-stopped
+    volumes:
+      - ./config:/app/config
+      - ./scripts:/app/scripts
+      - ./reports:/app/reports  # This will contain all company folders
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
